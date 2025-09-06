@@ -1,0 +1,305 @@
+/* RESET DE BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+:root {
+    --text-color: #1f2937;
+    --bg-color: #f9fafb;
+    --main-color: #1d4ed8;
+    --main-color-light: #4a7ae1;
+}
+
+/* BODY */
+body {
+    min-height: 100vh;
+    background: var(--bg-color);
+    color: var(--text-color);
+    padding-top: 80px;
+    /* Espace pour header fixe */
+}
+
+/* HEADER FIXE */
+#main-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+#main-header.scrolled {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* LOGO */
+.logo-icon {
+    color: var(--main-color);
+    font-size: 28px;
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--main-color);
+}
+
+/* NAVBAR */
+nav.navbar {
+    display: flex;
+    justify-content: center;
+    flex-grow: 1;
+    margin: 0 30px;
+}
+
+nav.navbar ul {
+    display: flex;
+    gap: 2rem;
+}
+
+nav.navbar ul li a {
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 1rem;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+nav.navbar ul li a:hover {
+    color: var(--main-color);
+    border-bottom: 2px solid var(--main-color);
+}
+
+/* BOUTONS */
+.main a.btn-link-custom {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--main-color);
+    padding: 8px 18px;
+    border-radius: 9999px;
+    border: 2px solid var(--main-color);
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.main a.btn-signin {
+    background: var(--main-color);
+    color: white;
+    border: none;
+}
+
+.main a.btn-signin:hover {
+    background: var(--main-color-light);
+}
+
+.main a.btn-link-custom:not(.btn-signin):hover {
+    background: var(--main-color);
+    color: white;
+}
+
+.main a.btn-signin i {
+    margin-right: 6px;
+    font-size: 1.2rem;
+}
+
+/* ICON MENU */
+#menu-icon i {
+    font-size: 30px;
+    color: var(--main-color);
+    cursor: pointer;
+    display: none;
+    /* caché sur grand écran */
+}
+
+/* RESPONSIVE */
+
+/* ÉCRANS MOYENS */
+@media (max-width: 1090px) {
+    nav.navbar {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        background: white;
+        width: 250px;
+        height: calc(100vh - 70px);
+        flex-direction: column;
+        padding: 2rem 1.5rem;
+        gap: 1.5rem;
+        box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
+        transition: right 0.3s ease;
+        z-index: 999;
+    }
+
+    nav.navbar.open {
+        right: 0;
+    }
+
+    nav.navbar ul {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    nav.navbar ul li a {
+        font-size: 1.1rem;
+        padding: 10px 0;
+    }
+
+    #menu-icon i {
+        display: block;
+    }
+
+    .main a.d-lg-inline {
+        display: none !important;
+    }
+}
+
+/* PETITS ÉCRANS */
+@media (max-width: 576px) {
+    .logo-text {
+        font-size: 1.2rem;
+    }
+
+    nav.navbar {
+        width: 220px;
+    }
+}
+
+
+.hero-section {
+    background-color: #f9fafb;
+    margin-top: 60px;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: #374151;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+
+.btn-primary {
+    background-color: #1d4ed8;
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+}
+
+.btn-outline {
+    border: 2px solid #1d4ed8;
+    color: #1d4ed8;
+    background-color: transparent;
+}
+
+.btn-outline:hover {
+    background-color: #1d4ed8;
+    color: white;
+}
+
+/* Image ronde */
+.hero-image {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 50%;
+    /* Cercle parfait */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    /* Optionnel : ombre douce */
+}
+
+/* Responsive ajustements */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.25rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-image {
+        max-width: 250px;
+        margin-top: 2rem;
+    }
+}
+
+
+/* Ajoute une transition hover douce sur les cartes */
+.transition-hover {
+    transition: box-shadow 0.3s ease;
+}
+
+.transition-hover:hover {
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.15);
+}
+
+
+
+.title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    position: relative;
+    min-height: 80px;
+    /* pour éviter les sauts pendant le changement de texte */
+}
+
+#animated-text {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid #000;
+    animation: blink-caret 0.75s step-end infinite;
+}
+
+/* Clignotement du curseur */
+@keyframes blink-caret {
+
+    from,
+    to {
+        border-color: transparent;
+    }
+
+    50% {
+        border-color: black;
+    }
+}
