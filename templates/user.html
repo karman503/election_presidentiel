@@ -1,0 +1,217 @@
+{% include "header.html" %}
+
+<main>
+    <div id="admin-page" class="page-content">
+        <section class="py-5 bg-white">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h1 class="display-4 fw-bold mb-3">Administration de l'élection</h1>
+                    <p class="lead text-muted">Gérez les candidats et les paramètres de l'élection</p>
+                </div>
+                <div class="row g-4">
+                    <!-- Ajouter un candidat -->
+                    <div class="col-lg-6">
+                        <div class="card border rounded-3 p-4">
+                            <h3 class="h5 fw-bold mb-4">Ajouter un candidat</h3>
+                            <form id="add-candidate-form">
+                                <div class="mb-3">
+                                    <label for="fullName" class="form-label">Nom complet</label>
+                                    <input type="text" id="fullName" class="form-control" placeholder="Prénom Nom">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="party" class="form-label">Parti politique</label>
+                                    <input type="text" id="party" class="form-control" placeholder="Nom du parti">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="slogan" class="form-label">Slogan de campagne</label>
+                                    <input type="text" id="slogan" class="form-control" placeholder="Slogan électoral">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Photo du candidat</label>
+                                    <div class="border border-dashed rounded-3 p-4 text-center"
+                                        style="border-style: dashed !important; cursor: pointer;">
+                                        <i class="ri-upload-cloud-line fs-2 text-muted mb-2"></i>
+                                        <p class="text-muted mb-0">Cliquez pour télécharger une photo</p>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100 fw-semibold">Ajouter le
+                                    candidat</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Paramètres et actions -->
+                    <div class="col-lg-6 d-flex flex-column gap-4">
+                        <div class="card border rounded-3 p-4">
+                            <h3 class="h5 fw-bold mb-4">Paramètres de l'élection</h3>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="startDate" class="form-label">Date de début</label>
+                                    <input type="datetime-local" id="startDate" class="form-control"
+                                        value="2025-01-15T08:00">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="endDate" class="form-label">Date de fin</label>
+                                    <input type="datetime-local" id="endDate" class="form-control"
+                                        value="2025-01-15T20:00">
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center bg-light rounded-3 p-3">
+                                    <div>
+                                        <h4 class="h6 fw-medium mb-0">Statut de l'élection</h4>
+                                        <small class="text-muted">L'élection est actuellement ouverte</small>
+                                    </div>
+                                    <div>
+                                        <!-- Toggle custom à créer avec JS -->
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="electionStatus" checked>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </form>
+                        </div>
+
+                        <div class="card border rounded-3 p-4">
+                            <h3 class="h5 fw-bold mb-4">Actions rapides</h3>
+                            <div class="d-grid gap-3">
+                                <button class="btn btn-danger fw-semibold" id="reset-election">Réinitialiser
+                                    l'élection</button>
+                                <button class="btn btn-secondary fw-semibold" id="close-election">Clôturer les
+                                    votes</button>
+                                <button class="btn btn-outline-primary fw-semibold" id="export-results">Exporter les
+                                    résultats</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table des candidats -->
+                <div class="mt-5 card border rounded-3 p-4">
+                    <h3 class="h5 fw-bold mb-4">Candidats enregistrés</h3>
+                    <div class="table-responsive">
+                        <table class="table align-middle table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Candidat</th>
+                                    <th>Parti</th>
+                                    <th>Slogan</th>
+                                    <th>Votes</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Ligne 1 -->
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="../static/images/iog.jpeg" alt="Ismael Omar Guelleh"
+                                                class="rounded-circle" width="40" height="40"
+                                                style="object-fit: cover;">
+                                            <span class="fw-medium">Ismael Omar Guelleh</span>
+                                        </div>
+                                    </td>
+                                    <td>R P P</td>
+                                    <td>Pour une Djibouti moderne et solidaire</td>
+                                    <td class="fw-semibold">412</td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-primary" title="Modifier">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" title="Supprimer">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Ligne 2 -->
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="../static/images/Abiy_Ahmed_close_up_portrait.png"
+                                                alt="Abiy Ahmed" class="rounded-circle" width="40" height="40"
+                                                style="object-fit: cover;">
+                                            <span class="fw-medium">Abiy Ahmed</span>
+                                        </div>
+                                    </td>
+                                    <td>Alliance Démocratique</td>
+                                    <td>L'expérience au service du progrès</td>
+                                    <td class="fw-semibold">387</td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-primary" title="Modifier">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" title="Supprimer">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Ligne 3 -->
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="../static/images/hassan-sheakh-abdulkadir-scaled.jpg"
+                                                alt="Hassan Cheick" class="rounded-circle" width="40" height="40"
+                                                style="object-fit: cover;">
+                                            <span class="fw-medium">Hassan Cheick</span>
+                                        </div>
+                                    </td>
+                                    <td>Mouvement Écologique</td>
+                                    <td>Ensemble pour l'environnement et l'avenir</td>
+                                    <td class="fw-semibold">274</td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-primary" title="Modifier">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" title="Supprimer">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Ligne 4 -->
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="../static/images/alikalagaye.jpg" alt="Ali" class="rounded-circle"
+                                                width="40" height="40" style="object-fit: cover;">
+                                            <span class="fw-medium">Ali</span>
+                                        </div>
+                                    </td>
+                                    <td>Parti Social Djiboutien</td>
+                                    <td>Justice sociale et égalité pour tous</td>
+                                    <td class="fw-semibold">174</td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-primary" title="Modifier">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" title="Supprimer">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+{% include "footer.html" %}

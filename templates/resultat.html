@@ -1,0 +1,124 @@
+{% include "header.html" %}
+
+
+<main>
+    <div id="results-page" class="container py-5">
+        <section class="bg-white">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold mb-3">Résultats de l'élection</h1>
+                <p class="lead text-muted mb-4">Résultats en temps réel de la simulation électorale</p>
+                <button class="btn btn-primary" data-page="home">
+                    <i class="ri-arrow-left-line me-2"></i>Retour à l'accueil
+                </button>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-md-4 mb-3">
+                    <div class="bg-primary bg-opacity-10 p-4 rounded text-center">
+                        <div class="mx-auto mb-3 d-flex justify-content-center align-items-center rounded-circle bg-primary"
+                            style="width:48px; height:48px;">
+                            <i class="ri-group-line text-white fs-4"></i>
+                        </div>
+                        <h3 class="fw-bold">1,247</h3>
+                        <p class="text-muted mb-0">Total des votants</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="bg-success bg-opacity-10 p-4 rounded text-center">
+                        <div class="mx-auto mb-3 d-flex justify-content-center align-items-center rounded-circle bg-success"
+                            style="width:48px; height:48px;">
+                            <i class="ri-percent-line text-white fs-4"></i>
+                        </div>
+                        <h3 class="fw-bold">73.2%</h3>
+                        <p class="text-muted mb-0">Taux de participation</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="bg-purple bg-opacity-10 p-4 rounded text-center" style="--bs-purple: #6f42c1;">
+                        <div class="mx-auto mb-3 d-flex justify-content-center align-items-center rounded-circle"
+                            style="width:48px; height:48px; background-color: #6f42c1;">
+                            <i class="ri-trophy-line text-white fs-4"></i>
+                        </div>
+                        <h3 class="fw-bold">Ismael Omar Guelleh</h3>
+                        <p class="text-muted mb-0">En tête</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card border-secondary rounded">
+                        <div class="card-body">
+                            <h3 class="card-title fw-bold mb-4">Répartition des votes</h3>
+                            <canvas id="bar-chart" style="height: 300px;"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-secondary rounded">
+                        <div class="card-body">
+                            <h3 class="card-title fw-bold mb-4">Pourcentages par candidat</h3>
+                            <canvas id="pie-chart" style="height: 300px;"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-secondary rounded mt-4">
+                <div class="card-body">
+                    <h3 class="card-title fw-bold mb-4">Résultats détaillés</h3>
+
+                    <div
+                        class="mb-3 p-3 rounded bg-primary bg-opacity-10 d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="rounded-circle bg-primary" style="width:12px; height:12px;"></span>
+                            <span class="fw-medium">Ismeal Omar Guelleh</span>
+                        </div>
+                        <div class="text-end">
+                            <span class="fw-bold fs-5">412 votes</span>
+                            <span class="text-primary ms-2">33.0%</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="mb-3 p-3 rounded bg-success bg-opacity-10 d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="rounded-circle bg-success" style="width:12px; height:12px;"></span>
+                            <span class="fw-medium">Abiy Ahmed</span>
+                        </div>
+                        <div class="text-end">
+                            <span class="fw-bold fs-5">387 votes</span>
+                            <span class="text-success ms-2">31.0%</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="mb-3 p-3 rounded bg-warning bg-opacity-10 d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="rounded-circle bg-warning" style="width:12px; height:12px;"></span>
+                            <span class="fw-medium">Hassan Cheick</span>
+                        </div>
+                        <div class="text-end">
+                            <span class="fw-bold fs-5">274 votes</span>
+                            <span class="text-warning ms-2">22.0%</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded bg-danger bg-opacity-10 d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="rounded-circle bg-danger" style="width:12px; height:12px;"></span>
+                            <span class="fw-medium">Ali </span>
+                        </div>
+                        <div class="text-end">
+                            <span class="fw-bold fs-5">174 votes</span>
+                            <span class="text-danger ms-2">14.0%</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+{% include "footer.html" %}

@@ -1,3 +1,5 @@
+
+
 window.addEventListener('scroll', () => {
     const header = document.getElementById('main-header');
     if (window.scrollY > 50) {
@@ -72,3 +74,59 @@ if (menuIcon && navbar) {
     });
 }
 
+
+
+
+// Data for charts
+const candidates = ['Ismeal Omar Guelleh ', 'Abiy Ahmed', 'Hassan Cheick', 'Ali'];
+const votes = [412, 387, 274, 174];
+const colors = ['#0d6efd', '#198754', '#ffc107', '#dc3545']; // Bootstrap primary, success, warning, danger
+
+// Bar Chart
+const barCtx = document.getElementById('bar-chart').getContext('2d');
+const barChart = new Chart(barCtx, {
+    type: 'bar',
+    data: {
+        labels: candidates,
+        datasets: [{
+            label: 'Nombre de votes',
+            data: votes,
+            backgroundColor: colors,
+            borderRadius: 5,
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { stepSize: 50 }
+            }
+        },
+        plugins: {
+            legend: { display: false },
+            tooltip: { enabled: true }
+        }
+    }
+});
+
+// Pie Chart
+const pieCtx = document.getElementById('pie-chart').getContext('2d');
+const pieChart = new Chart(pieCtx, {
+    type: 'pie',
+    data: {
+        labels: candidates,
+        datasets: [{
+            data: votes,
+            backgroundColor: colors,
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { position: 'bottom' },
+            tooltip: { enabled: true }
+        }
+    }
+});

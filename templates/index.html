@@ -1,69 +1,7 @@
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simulation Électorale</title>
-
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="../static/css/bootstrap.min.css" />
-
-    <!-- Feuille de style principale -->
-    <link rel="stylesheet" href="../static/css/style.css" />
-
-    <!-- Boxicons pour les icônes -->
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet" />
-</head>
-
-<body>
-
-    <header id="main-header" class="border-bottom shadow-sm">
-        <div class="container py-3">
-            <div class="d-flex align-items-center justify-content-between">
-                <!-- Logo + Titre -->
-                <div class="d-flex align-items-center gap-3">
-                    <div class="logo-icon">
-                        <i class="bx bxs-bank fs-5 "></i>
-                    </div>
-                    <h1 class="h5 mb-0 fw-bold logo-text">Simulation Électorale</h1>
-                </div>
-
-                <!-- Navbar -->
-                <nav class="navbar d-none d-lg-flex mx-auto" role="navigation" id="main-navbar"
-                    aria-label="Navigation principale">
-                    <ul class="d-flex gap-4 list-unstyled mb-0">
-                        <li><a href="#" class="nav-link-custom" data-page="home">Accueil</a></li>
-                        <li><a href="#" class="nav-link-custom" data-page="vote">Voter</a></li>
-                        <li><a href="#" class="nav-link-custom" data-page="results">Résultats</a></li>
-                        <li><a href="#" class="nav-link-custom" data-page="admin">Administration</a></li>
-                    </ul>
-                </nav>
-
-                <!-- Boutons + menu -->
-                <div class="main d-flex align-items-center gap-3">
-                    <a href="#" class="btn-link-custom btn-signin d-none d-lg-inline">
-                        <i class="bx bx-user"></i> SignIn
-                    </a>
-                    <a href="#" class="btn-link-custom d-none d-lg-inline">Registre</a>
-
-                    <!-- Icône burger menu -->
-                    <div id="menu-icon">
-                        <i class="bx bx-menu"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
+{% include "header.html" %}
 
 
-
-
-
-
-
+<main>
     <div id="home-page" class="page-content">
         <!-- SECTION ÉLECTION AVEC IMAGE LOCALE EN FOND -->
         <!-- Hero Section -->
@@ -146,7 +84,7 @@
                             <div class="card-body">
                                 <h5 class="card-title fw-bold">Abiy Ahmed</h5>
                                 <p class="text-primary fw-semibold mb-1">Alliance Démocratique</p>
-                                <p class="text-muted small mb-3">Président du Sénat (2022-2024)</p>
+                                <p class="text-muted small mb-3">President de l'ethiopie</p>
                                 <ul class="list-unstyled mb-0">
                                     <li class="d-flex align-items-center text-muted small mb-2">
                                         <i class="ri-check-line text-success me-2"></i> Réforme institutionnelle
@@ -171,7 +109,7 @@
                             <div class="card-body">
                                 <h5 class="card-title fw-bold">Hassan Cheick abdi</h5>
                                 <p class="text-primary fw-semibold mb-1">Mouvement Écologique</p>
-                                <p class="text-muted small mb-3">Ministre de l'Environnement (2021-2024)</p>
+                                <p class="text-muted small mb-3">President de l'etat federal de somalie</p>
                                 <ul class="list-unstyled mb-0">
                                     <li class="d-flex align-items-center text-muted small mb-2">
                                         <i class="ri-check-line text-success me-2"></i> Transition écologique
@@ -186,6 +124,48 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- a revoir -->
+                    <!-- <div class="col">
+                        <div class="card h-100 border-0 shadow-sm rounded-4 transition-all"
+                            style="transition: box-shadow 0.3s ease;">
+                            <img src="../static/images/hassan-sheakh-abdulkadir-scaled.jpg"
+                                class="card-img-top rounded-4" alt="Hassan Cheick Abdi"
+                                style="height: 12rem; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold text-dark">Hassan Cheick Abdi</h5>
+                                <p class="text-primary fw-semibold mb-1">Mouvement Écologique</p>
+                                <p class="text-muted small mb-3">Président de l'État fédéral de Somalie</p>
+                                <ul class="list-unstyled mb-0">
+                                    <li class="d-flex align-items-center text-muted small mb-2">
+                                        <i class="ri-check-line text-success me-2"></i> Transition écologique
+                                    </li>
+                                    <li class="d-flex align-items-center text-muted small mb-2">
+                                        <i class="ri-check-line text-success me-2"></i> Énergies renouvelables
+                                    </li>
+                                    <li class="d-flex align-items-center text-muted small">
+                                        <i class="ri-check-line text-success me-2"></i> Biodiversité
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <style>
+                    /* Ajout d'effet hover similaire à Tailwind */
+                    .card:hover {
+                        box-shadow: 0 0.75rem 1.25rem rgba(0, 0, 0, 0.1) !important;
+                    }
+                    </style> -->
+
+                    <!-- avec son css -->
+                    <!-- .card:hover {
+                    transform: scale(1.01);
+                    box-shadow: 0 1rem 1.5rem rgba(0, 0, 0, 0.15);
+                    } -->
+
+
+
                 </div>
 
 
@@ -319,62 +299,7 @@
         </section>
 
     </div>
+</main>
 
 
-
-    <footer class="bg-dark text-light py-5">
-        <div class="container">
-            <div class="row row-cols-1 row-cols-md-4 g-4">
-                <!-- Colonne 1 -->
-                <div>
-                    <h5 class="mb-3">Simulation Électorale</h5>
-                    <p class="text-muted small">
-                        Plateforme éducative pour comprendre le processus démocratique Djiboutien.
-                    </p>
-                </div>
-
-                <!-- Colonne 2 -->
-                <div>
-                    <h6 class="mb-3">Navigation</h6>
-                    <ul class="list-unstyled text-muted small">
-                        <li><a href="#" class="text-muted text-decoration-none">Accueil</a></li>
-                        <li><a href="#" class="text-muted text-decoration-none">Voter</a></li>
-                        <li><a href="#" class="text-muted text-decoration-none">Résultats</a></li>
-                        <li><a href="#" class="text-muted text-decoration-none">Administration</a></li>
-                    </ul>
-                </div>
-
-                <!-- Colonne 3 -->
-                <div>
-                    <h6 class="mb-3">Informations</h6>
-                    <ul class="list-unstyled text-muted small">
-                        <li><a href="#" class="text-muted text-decoration-none">À propos</a></li>
-                        <li><a href="#" class="text-muted text-decoration-none">Mentions légales</a></li>
-                        <li><a href="#" class="text-muted text-decoration-none">Confidentialité</a></li>
-                        <li><a href="#" class="text-muted text-decoration-none">Contact</a></li>
-                    </ul>
-                </div>
-
-                <!-- Colonne 4 -->
-                <div>
-                    <h6 class="mb-3">Contact</h6>
-                    <p class="text-muted small mb-1">contact@simulation-electorale.dj</p>
-                    <p class="text-muted small mb-1">+253 77 59 35 38</p>
-                    <p class="text-muted small">Djibouti, Dj</p>
-                </div>
-            </div>
-
-            <!-- Footer bottom -->
-            <div class="border-top border-secondary mt-4 pt-4 text-center text-muted small">
-                <p class="mb-0">© 2025 Simulation Électorale. Tous droits réservés.</p>
-            </div>
-        </div>
-    </footer>
-
-
-    <script src="../static/js/script.js"></script>
-    <script src="/static/js/bootstrap.bundle.js"></script>
-
-</body>
-
-</html>
+{% include "footer.html" %}
