@@ -1,0 +1,100 @@
+{% include "header.html" %}
+
+<main class="d-flex flex-grow-1 align-items-center justify-content-center px-4 py-5">
+    <div class="container" style="max-width: 420px;">
+        <div class="text-center mb-4">
+            <div class="mx-auto mb-3 bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center"
+                style="width: 80px; height: 80px;">
+                <div class="d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="ri-shield-keyhole-line text-primary fs-3"></i>
+                </div>
+            </div>
+            <h2 class="fw-bold h3 text-dark">Espace Administrateur</h2>
+            <p class="text-muted">Accédez au panneau de gestion du débat présidentiel</p>
+        </div>
+
+        <div class="card shadow-sm rounded-3">
+            <div class="card-body p-4">
+                <form class="vstack gap-3">
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="form-label">Identifiant / Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="ri-user-line text-muted"></i></span>
+                            <input type="email" class="form-control" id="email" placeholder="admin@debat2024.fr"
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="ri-lock-line text-muted"></i></span>
+                            <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+                            <button type="button" class="btn btn-outline-secondary" id="toggle-password">
+                                <i class="ri-eye-off-line"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Remember + Forgot -->
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="remember-me">
+                            <label class="form-check-label" for="remember-me">
+                                Se souvenir de moi
+                            </label>
+                        </div>
+                        <a href="#" class="small text-primary">Mot de passe oublié ?</a>
+                    </div>
+
+                    <!-- Tentatives de connexion -->
+                    <div id="login-attempts" class="alert alert-warning d-none">
+                        <div class="d-flex align-items-start">
+                            <i class="ri-alert-line me-2 text-warning"></i>
+                            <div>
+                                <strong>Tentatives de connexion</strong>
+                                <p class="mb-0 small">Il vous reste <span id="attempts-count">3</span> tentatives avant
+                                    le verrouillage temporaire du compte.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit button -->
+                    <button type="submit" class="btn btn-primary w-100">
+                        Se connecter
+                    </button>
+                </form>
+
+                <!-- Security Info -->
+                <div class="bg-light rounded mt-4 p-3">
+                    <div class="d-flex">
+                        <i class="ri-shield-check-line text-primary me-2"></i>
+                        <div>
+                            <h6 class="fw-semibold mb-2">Mesures de Sécurité</h6>
+                            <ul class="small mb-0">
+                                <li>Connexion sécurisée par certificat SSL</li>
+                                <li>Limitation à 3 tentatives de connexion</li>
+                                <li>Verrouillage automatique après échecs répétés</li>
+                                <li>Authentification à double facteur requise</li>
+                                <li>Journalisation de tous les accès</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="text-center text-muted small mt-4">
+            <p>Accès réservé au personnel autorisé du Ministère de l'Intérieur</p>
+            <p>En cas de problème technique : <a href="mailto:support@debat2024.fr">support@debat2024.fr</a></p>
+        </div>
+    </div>
+</main>
+
+
+
+{% include "footer.html" %}
