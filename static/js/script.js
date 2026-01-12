@@ -60,10 +60,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Candidates for voting
     const candidates = [
-        { id: 1, name: "Marie Dubois", party: "Parti Républicain Français", slogan: "Pour une France moderne et solidaire", img: "https://via.placeholder.com/64" },
-        { id: 2, name: "Pierre Martin", party: "Alliance Démocratique", slogan: "L'expérience au service du progrès", img: "https://via.placeholder.com/64" },
-        { id: 3, name: "Sophie Leroy", party: "Mouvement Écologique", slogan: "Ensemble pour l'environnement et l'avenir", img: "https://via.placeholder.com/64" },
-        { id: 4, name: "Jean Moreau", party: "Parti Social Français", slogan: "Justice sociale et égalité pour tous", img: "https://via.placeholder.com/64" }
+        { id: 1, name: "Ismael Omar Guelleh", party: "Rassemblement pour le progres du peuple", slogan: "Pour une Djibouti moderne et solidaire", img: "https://img2.chinadaily.com.cn/images/202105/17/60a25083a31024adbdc837c2.jpeg" },
+        { id: 2, name: "Abiy Ahmed", party: "Alliance Démocratique", slogan: "L'expérience au service du progrès", img: "https://bylinetimes.com/wp-content/uploads/2019/10/ABIY-AHMED.jpg" },
+        { id: 3, name: "Hassan Cheick abdi", party: "Mouvement Écologique", slogan: "Ensemble pour l'environnement et l'avenir", img: "https://www.ntp.gov.so/wp-content/uploads/2023/09/hassan-sheakh-abdulkadir-scaled.jpg" },
+        { id: 4, name: "Ali kalageye", party: "Parti Social", slogan: "Justice sociale et égalité pour tous", img: "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ali-kalageyeh.png" }
     ];
 
     const container = document.getElementById('candidates-container');
