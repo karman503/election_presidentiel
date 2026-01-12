@@ -1,125 +1,41 @@
 {% include "header.html" %}
 
-<div id="vote-page" class="page-content">
-    <section class="py-5 bg-white">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h1 class="display-4 fw-bold text-dark mb-3">Bulletin de vote électronique</h1>
-                <p class="lead text-muted">Choisissez votre candidat pour l'élection présidentielle</p>
-            </div>
 
-            <!-- Voter ID Section -->
-            <div id="voter-id-section" class="bg-light p-4 rounded mb-5 border">
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-                    <div>
-                        <h5 class="fw-semibold mb-2">Code électeur</h5>
-                        <p class="mb-0 text-muted">
-                            Votre identifiant unique :
-                            <span id="voter-code" class="font-monospace fw-bold text-primary">VE-2025-847392</span>
-                        </p>
-                    </div>
-                    <button id="generate-code" class="btn btn-primary">
-                        Nouveau code
-                    </button>
-                </div>
-            </div>
+<div id="vote-page" class="container py-5">
 
-            <!-- Candidate Cards -->
-            <div class="row g-4 mb-5">
-                <!-- Candidate 1 -->
-                <div class="col-md-6">
-                    <div class="card h-100 border-2 border-light shadow-sm hover-shadow" data-candidate="1">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-3">
-                                <img src="../static/images/iog.jpeg" alt="Ismael" class="rounded-circle me-3" width="64"
-                                    height="64">
-                                <div>
-                                    <h5 class="card-title mb-0 fw-bold">Ismeal Omar Guelleh</h5>
-                                    <small class="text-primary">R P P</small>
-                                </div>
-                            </div>
-                            <p class="card-text fst-italic text-muted">"Pour une Djibouti moderne et solidaire"</p>
-                            <button class="btn btn-primary w-100 vote-btn">
-                                Voter pour Ismael Omar Guelleh
-                            </button>
-                        </div>
-                    </div>
-                </div>
+    <!-- Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Bulletin de vote électronique</h1>
+        <p class="lead text-secondary">Choisissez votre candidat pour l'élection présidentielle</p>
+    </div>
 
-                <!-- Candidate 2 -->
-                <div class="col-md-6">
-                    <div class="card h-100 border-2 border-light shadow-sm hover-shadow" data-candidate="2">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-3">
-                                <img src="../static/images/Abiy_Ahmed_close_up_portrait.png" alt="Abiy Ahmed"
-                                    class="rounded-circle me-3" width="64" height="64">
-                                <div>
-                                    <h5 class="card-title mb-0 fw-bold">Abiy Ahmed</h5>
-                                    <small class="text-primary">Alliance Démocratique</small>
-                                </div>
-                            </div>
-                            <p class="card-text fst-italic text-muted">"L'expérience au service du progrès"</p>
-                            <button class="btn btn-primary w-100 vote-btn">
-                                Voter pour Abiy Ahmed
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Candidate 3 -->
-                <div class="col-md-6">
-                    <div class="card h-100 border-2 border-light shadow-sm hover-shadow" data-candidate="3">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-3">
-                                <img src="/static/images/hassan-sheakh-abdulkadir-scaled.jpg" alt="Hassan Cheick"
-                                    class="rounded-circle me-3" width="64" height="64">
-                                <div>
-                                    <h5 class="card-title mb-0 fw-bold">Hassan Cheick</h5>
-                                    <small class="text-primary">Mouvement Écologique</small>
-                                </div>
-                            </div>
-                            <p class="card-text fst-italic text-muted">"Ensemble pour l'environnement et l'avenir"</p>
-                            <button class="btn btn-primary w-100 vote-btn">
-                                Voter pour Hassan Cheick
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Candidate 4 -->
-                <div class="col-md-6">
-                    <div class="card h-100 border-2 border-light shadow-sm hover-shadow" data-candidate="4">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-3">
-                                <img src="../static/images/ali.jpg" alt="Jean Moreau" class="rounded-circle me-3"
-                                    width="64" height="64">
-                                <div>
-                                    <h5 class="card-title mb-0 fw-bold">Jean Moreau</h5>
-                                    <small class="text-primary">Parti Social Français</small>
-                                </div>
-                            </div>
-                            <p class="card-text fst-italic text-muted">"Justice sociale et égalité pour tous"</p>
-                            <button class="btn btn-primary w-100 vote-btn">
-                                Voter pour Jean Moreau
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Vote Confirmation -->
-            <div id="vote-confirmation" class="d-none bg-light border rounded p-4 text-center">
-                <div class="mx-auto mb-3 bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
-                    style="width: 64px; height: 64px;">
-                    <i class="bi bi-check-lg fs-3"></i>
-                </div>
-                <h4 class="fw-bold text-success mb-2">Vote enregistré avec succès !</h4>
-                <p class="text-muted mb-4">Merci pour votre participation à cette simulation électorale.</p>
-                <button class="btn btn-success nav-btn" data-page="results">Voir les résultats</button>
-            </div>
-
+    <!-- Code électeur -->
+    <div id="voter-id-section"
+        class="bg-primary bg-opacity-10 p-4 rounded mb-5 d-flex justify-content-between align-items-center">
+        <div>
+            <h5 class="fw-semibold">Code électeur</h5>
+            <p class="mb-0">Votre identifiant unique : <span id="voter-code"
+                    class="fw-bold text-primary">VE-2025-847392</span></p>
         </div>
-    </section>
+        <button id="generate-code" class="btn btn-primary rounded-button">Nouveau code</button>
+    </div>
+
+    <!-- Candidats -->
+    <div class="row g-4 mb-5" id="candidates-container">
+        <!-- Les cartes seront injectées ici par JS -->
+    </div>
+
+    <!-- Confirmation de vote -->
+    <div id="vote-confirmation" class="bg-success bg-opacity-10 border border-success rounded p-4 text-center">
+        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
+            style="width:60px; height:60px;">
+            <i class="bi bi-check-lg fs-3"></i>
+        </div>
+        <h4 class="fw-bold text-success">Vote enregistré avec succès !</h4>
+        <p class="text-success">Merci pour votre participation à cette simulation électorale.</p>
+        <button class="btn btn-success rounded-button" onclick="showResults()">Voir les résultats</button>
+    </div>
+
 </div>
 
 
